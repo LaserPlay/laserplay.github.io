@@ -1,6 +1,6 @@
 # LaserPlay CRT Manager
 
-Herramienta para PC (Windows 7, 10 y 11) que instala **LaserPlay CRT** en un Recalbox
+Herramienta para PC (Windows 10 y 11) que instala **LaserPlay CRT** en un Recalbox
 (Raspberry Pi), sube ROMs y BIOS y administra `/recalbox/share` por SSH, desde el navegador.
 Sin .exe: se distribuye como ZIP con Python portable.
 
@@ -11,8 +11,17 @@ Sin .exe: se distribuye como ZIP con Python portable.
 2. Abrí `iniciar.bat`. Se abre el navegador en `http://127.0.0.1:8765`.
 3. Ingresá la IP del Recalbox, usuario `root`, contraseña `recalboxroot` y apretá **Probar conexión SSH**.
 
+**¿Actualizás desde la v1.0?** Después de abrir la versión nueva, reinstalá tu perfil una vez
+(pestaña Instalación) para habilitar el ajuste de pantalla. No se pierden ROMs, BIOS ni ajustes.
+
 ## Funciones
 - Instalación por perfil: TV CRT RGB 15 kHz, TV CRT compuesto 15 kHz, monitor VGA 31 kHz.
+- **Ajuste de pantalla (15 kHz):** centrá la imagen sin entrar al menú de servicio del TV.
+  - General para arcade (FinalBurn Neo y MAME): posición X, posición Y y ancho.
+  - General para consolas (cores de Cores PI): posición X y posición Y.
+  - Por juego: detecta el juego actual o el último jugado, o lo buscás por nombre. La corrección
+    se suma al ajuste general.
+  - Los ajustes se guardan en el equipo y se mantienen al reinstalar el perfil.
 - Subida de ROMs y BIOS por SSH, con barra de progreso.
 - Explorador de `/recalbox/share`: copiar, cortar, renombrar, borrar, descargar, buscar y arrastrar archivos.
 - Estado del equipo (versión, temperatura, memoria, espacio, perfil CRT activo) y LED de conexión.

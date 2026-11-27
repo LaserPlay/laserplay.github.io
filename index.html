@@ -57,7 +57,7 @@ h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;margin:18px 0 16px;letter-s
 h1 em{font-style:normal;color:var(--accent)}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:720px;margin:0 0 34px}
 
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:860px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:430px}
 .dlcard{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
 .dlcard.main{border-color:var(--accent)}
 .dlcard h3{margin:0;font-size:18px}
@@ -143,13 +143,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <div class="meta" id="meta-main">Buscando la última versión…</div>
         <div class="sha" id="sha-main"></div>
       </div>
-      <div class="dlcard">
-        <h3>Windows 7</h3>
-        <div class="os">SP1, 64 bits · Python 3.8 incluido</div>
-        <a class="btn" id="dl-win7" href="#" aria-disabled="true">⬇ Descargar</a>
-        <div class="meta" id="meta-win7">Buscando la última versión…</div>
-        <div class="sha" id="sha-win7"></div>
-      </div>
     </div>
     <p class="allrel"><a id="rel-all" href="#">Todas las versiones y notas de cambios</a></p>
 
@@ -217,7 +210,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <h2>Preguntas frecuentes</h2>
     <p class="sub">&nbsp;</p>
     <details><summary>¿Dónde veo la IP del Recalbox?</summary><div class="a"><p>En el Recalbox, abrí el menú principal (botón Start) y entrá a las opciones de red: ahí figura la dirección IP. También suele aparecer en la lista de dispositivos de tu router.</p></div></details>
-    <details><summary>¿Cuál descargo?</summary><div class="a"><p>Windows 10 u 11: el de <b>Windows 10 / 11</b>. Windows 7: el de <b>Windows 7</b>, que trae una versión de Python compatible.</p></div></details>
     <details><summary>Windows o el antivirus muestran un aviso</summary><div class="a"><p>Al abrir un <code>.bat</code> descargado de internet, Windows puede pedir confirmación. El programa no tiene .exe propio para evitar falsas alarmas; el código es abierto y está en este repositorio.</p></div></details>
     <details><summary>El navegador no se abre solo</summary><div class="a"><p>Dejá abierta la ventana negra y entrá a <code>http://127.0.0.1:8765</code> en el navegador.</p></div></details>
     <details><summary>Dice que la huella del equipo cambió</summary><div class="a"><p>Es normal si reinstalaste Recalbox o cambiaste la tarjeta SD: apretá <b>Olvidar huella de este equipo</b> y volvé a conectarte. Si no hiciste nada de eso, revisá tu red antes de seguir.</p></div></details>
@@ -255,7 +247,7 @@ $("theme").onclick = function(){ var n = isDark() ? "light" : "dark"; applyTheme
 // descargas: se toma la última versión publicada en GitHub Releases
 function size(n){ return n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.round(n/1024) + " KB"; }
 function fallback(msg){
-  ["main","win7"].forEach(function(k){
+  ["main"].forEach(function(k){
     var b=$("dl-"+k); b.href=RELEASES; b.removeAttribute("aria-disabled"); b.textContent="Ver descargas en GitHub";
     $("meta-"+k).textContent=msg;
   });
@@ -274,7 +266,6 @@ fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest",
   .then(function(rel){
     var zips=(rel.assets||[]).filter(function(a){ return /\.zip$/i.test(a.name); });
     var w7=/win(dows)?[ _-]?7|\bw7\b/i;
-    fill("win7", zips.filter(function(a){ return w7.test(a.name); })[0], rel);
     fill("main", zips.filter(function(a){ return !w7.test(a.name); })[0], rel);
   })
   .catch(function(e){ fallback(e==="none" ? "Todavía no hay versiones publicadas." : "No se pudo consultar la última versión."); });
