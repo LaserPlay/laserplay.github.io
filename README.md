@@ -4,6 +4,9 @@ Herramienta para PC (Windows 10 y 11) que instala **LaserPlay CRT** en un Recalb
 (Raspberry Pi), sube ROMs y BIOS y administra `/recalbox/share` por SSH, desde el navegador.
 Sin .exe: se distribuye como ZIP con Python portable.
 
+Funciona con las salidas que ya trae la Raspberry: **HDMI** y **video compuesto**.
+No hace falta placa RGB (RGB Dual, RGB-Pi ni similares).
+
 **Página y descargas:** https://laserplay.github.io
 
 ## Uso rápido
@@ -15,7 +18,9 @@ Sin .exe: se distribuye como ZIP con Python portable.
 (pestaña Instalación) para habilitar el ajuste de pantalla. No se pierden ROMs, BIOS ni ajustes.
 
 ## Funciones
-- Instalación por perfil: TV CRT RGB 15 kHz, TV CRT compuesto 15 kHz, monitor VGA 31 kHz.
+- Instalación por perfil:
+  - Desde la salida **HDMI** (con adaptador HDMI a RGB/VGA): TV CRT RGB 15 kHz y monitor VGA 31 kHz.
+  - Desde la salida de **video compuesto**: TV CRT compuesto 15 kHz.
 - **Ajuste de pantalla (15 kHz):** centrá la imagen sin entrar al menú de servicio del TV.
   - General para arcade (FinalBurn Neo y MAME): posición X, posición Y y ancho.
   - General para consolas (cores de Cores PI): posición X y posición Y.
